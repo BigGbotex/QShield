@@ -1,0 +1,19 @@
+{
+  "name": "qshield",
+  "version": "0.1.0",
+  "description": "Quantum-secured launches on X Layer. Rugs cannot sign.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node scripts/test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@noble/post-quantum": "^0.8.1"
+  },
+  "type": "module",
+  "devDependencies": {
+    "solc": "^0.8.28"
+  }
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QShield. Quantum-secured launches on X Layer.</title>
+<meta name="description" content="Creators lock dev tokens and sign with ML-DSA-65 post-quantum signatures, verified on X Layer mainnet. Traders check the score before they buy.">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#"><img src="logo.svg" alt="" width="28" height="28">QShield</a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#creator">Creators</a>
+    <a href="#vault">Vault</a>
+  </nav>
+  <span class="live"><i></i>X Layer mainnet · block <b class="mono" id="blockNum">...</b></span>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Rugs cannot sign.</h1>
+    <p class="sub">QShield locks creator tokens in a public timelock and binds launches to a post-quantum signature, verified by X Layer mainnet itself.</p>
+
+    <div class="scorebox">
+      <label for="addr">Check any X Layer address</label>
+      <div class="scorebar">
+        <input id="addr" placeholder="0x wallet or token address" spellcheck="false" autocomplete="off">
+        <button id="checkBtn" class="btn">Check score</button>
+      </div>
+      <button class="textlink" data-addr="0x786c617965720000000000000000000000000100">Try the ML-DSA-65 precompile address</button>
+      <p id="scoreErr" class="err" role="alert"></p>
+      <div id="scoreOut" class="result" hidden>
+        <div class="resulthead">
+          <span class="score"><b id="scoreNum">0</b><small>/ 80</small></span>
+          <span id="grade" class="grade"></span>
+        </div>
+        <ul id="reasons"></ul>
+        <div class="share">
+          <button id="shareBtn" class="btn ghost">Copy share text</button>
+          <span id="shareMsg" class="muted"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><span class="num">01</span><h3>Lock</h3><p>Creator locks dev tokens in the QShield vault. The unlock schedule is public.</p></div>
+      <div><span class="num">02</span><h3>Sign</h3><p>Creator signs the launch with an ML-DSA-65 post-quantum key. Impersonators cannot copy it.</p></div>
+      <div><span class="num">03</span><h3>Check</h3><p>Traders see the score, the lock, and the signature before they buy.</p></div>
+    </div>
+  </section>
+
+  <section id="creator" class="section dark">
+    <div class="inner">
+      <h2>Sign your launch.</h2>
+      <p class="sub light">Generate a post-quantum keypair in your browser, sign your launch statement, then verify it through the X Layer mainnet precompile. Your secret key never leaves this page.</p>
+      <div class="fields">
+        <input id="handle" placeholder="@yourhandle" spellcheck="false" autocomplete="off">
+        <input id="tokenName" placeholder="Token name or symbol" autocomplete="off">
+      </div>
+      <div class="actions">
+        <button id="keyBtn" class="btn lime">Generate keypair</button>
+        <button id="signBtn" class="btn outline" disabled>Sign statement</button>
+        <button id="verifyBtn" class="btn outline" disabled>Verify on mainnet</button>
+      </div>
+      <p id="pqErr" class="err" role="alert"></p>
+      <div id="pqOut" class="mono out" hidden></div>
+      <div class="badge" id="badge" hidden>
+        <img src="logo.svg" width="36" height="36" alt="">
+        <div><b>Quantum Secured</b><small id="badgeSub">ML-DSA-65 identity</small></div>
+        <span id="badgeState" class="grade lime">SIGNED</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="vault" class="section">
+    <h2>The vault.</h2>
+    <p class="sub">Dev tokens unlock in tranches, on schedule, and only with the creator post-quantum signature. Preview the schedule logic below. This is a demo of the contract, not a live lock. Contracts are in the repository, deployment is next.</p>
+    <div class="fields light-fields">
+      <label>Lock days <input id="lockDays" type="number" value="30" min="1" max="365"></label>
+      <label>Tranches <input id="tranches" type="number" value="4" min="1" max="12"></label>
+      <button id="schedBtn" class="btn">Preview</button>
+    </div>
+    <ul id="schedOut" class="schedule mono"></ul>
+  </section>
+</main>
+
+<footer>
+  <span>QShield</span>
+  <span>Built for the X Layer and Pump.fun Post-Quantum Season. Independent project, not affiliated with OKX or Pump.fun.</span>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
